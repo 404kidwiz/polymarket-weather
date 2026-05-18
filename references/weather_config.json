@@ -1,0 +1,36 @@
+{
+  "_comment": "Fill in your Weather Underground API key below. Free keys: https://www.wunderground.com/member/api-keys (personal use, free tier works). Leave blank to fall back to NOAA NWS + ECMWF only.",
+  "wunderground_api_key": "",
+
+  "_comment_ensembles": "Ensemble models to fetch from Open-Meteo. bias_correction=true is applied to all. Remove a model to skip it (e.g. during outages).",
+  "ensemble_models": ["ecmwf_ifs025", "gfs_seamless", "icon_d2"],
+
+  "_comment2": "Ensemble settings: ecmwf_ifs025 = 51-member ECMWF (global, best overall), gfs_seamless = 31-member GFS (good for US), icon_d2 = 2.2km ICON-D2 (excellent short-range, 6h steps). All use bias_correction=true.",
+  "ensemble_primary_model": "ecmwf_ifs025",
+  "ensemble_secondary_model": "gfs_seamless",
+
+  "_comment3": "Source weights for the combined model probability (must sum to 1.0 when all sources are available). When a source is missing, remaining weights are renormalized automatically.",
+  "weights": {
+    "wunderground":   0.30,
+    "noaa_nws":       0.20,
+    "ecmwf_ensemble": 0.20,
+    "gfs_ensemble":   0.15,
+    "icon":            0.15
+  },
+
+  "_comment4": "US state abbreviations for NWS city lookups. Add any missing city -> state mappings here.",
+  "us_city_states": {
+    "Atlanta":       "ga",
+    "Austin":        "tx",
+    "Chicago":       "il",
+    "Dallas":        "tx",
+    "Denver":        "co",
+    "Houston":       "tx",
+    "Los Angeles":   "ca",
+    "Miami":         "fl",
+    "NYC":           "ny",
+    "San Francisco": "ca",
+    "Seattle":       "wa",
+    "Toronto":       null
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_comment": "Polymarket weather trading bot configuration. Edit values to match your risk tolerance and setup.",
+
+  "_comment_bankroll": "Total capital allocated to the bot. The bot will never risk more than max_stake_per_event.",
+  "bankroll": 130.00,
+  "max_stake_per_bin": 2.00,
+  "max_stake_per_event": 6.00,
+
+  "_comment_entry": "Entry timing window (hours before market resolution). The bot found 18-30h to be the sweet spot — models have updated but Polymarket prices lag.",
+  "entry_window_min_hours": 18,
+  "entry_window_max_hours": 30,
+
+  "_comment_filters": "Price filters to guarantee mathematical edge. sum_of_three_bins must be <= max_combined_price.",
+  "max_combined_price": 0.95,
+  "min_bin_price": 0.01,
+  "max_bin_price": 0.45,
+
+  "_comment_spread": "Model spread thresholds from Fix 2. Skip events where models diverge too much.",
+  "max_model_spread_celsius": 3.0,
+  "min_two_model_agreement_celsius": 1.0,
+
+  "_comment_cities": "Whitelist of cities to trade. Only these cities will be considered. Add/remove as needed.",
+  "trade_cities": [
+    "Atlanta",
+    "NYC",
+    "Chicago",
+    "Houston",
+    "Seattle",
+    "Denver",
+    "Miami",
+    "Los Angeles",
+    "Austin",
+    "San Francisco",
+    "Toronto",
+    "London",
+    "Paris",
+    "Tokyo"
+  ],
+
+  "_comment_mode": "paper = log hypothetical trades. live = place real orders via CLOB API (requires credentials).",
+  "mode": "paper",
+
+  "_comment_paper_output": "Where to write paper trade results.",
+  "paper_output_path": "/tmp/paper_trades.csv",
+
+  "_comment_polymarket_api": "Polymarket CLOB API credentials for live trading.",
+  "polymarket_api_key": "",
+  "polymarket_api_secret": "",
+  "polymarket_api_passphrase": "",
+
+  "_comment_check_interval": "How often (seconds) the bot scans for new opportunities.",
+  "scan_interval_seconds": 600,
+
+  "_comment_city_bias": "City-specific temperature bias adjustments (from blog post Fix 4 re: Hong Kong and others). Applied to consensus forecast before bin mapping.",
+  "city_bias_celsius": {
+    "Hong Kong": 1.0
+  }
+}
